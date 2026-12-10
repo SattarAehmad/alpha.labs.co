@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="shared_videos" path="shared_videos/" />
+    <cache-path name="camera_captures" path="camera_captures/" />
+    <external-files-path name="exported_movies" path="Movies/" />
+</paths>

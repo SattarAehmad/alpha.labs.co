@@ -1,0 +1,6 @@
+{
+  "name": "ClipForge AI",
+  "description": "AI video creation studio for generating short videos from text prompts and reference images with Magic Enhance, async render tracking, Media3 playback, and gallery export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

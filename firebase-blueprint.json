@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated creator profile with credit balance and preferred video provider.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID matching document ID." },
+        "displayName": { "type": "string", "description": "Creator display name." },
+        "email": { "type": "string", "description": "Optional user email address." },
+        "photoUrl": { "type": "string", "description": "Optional user avatar URL." },
+        "credits": { "type": "integer", "description": "Remaining generation credits." },
+        "totalGenerated": { "type": "integer", "description": "Total completed or submitted video generations." },
+        "preferredProvider": {
+          "type": "string",
+          "enum": ["GEMINI_OMNI", "RUNWAY", "FAL_AI"],
+          "description": "Selected backend video generation provider."
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "displayName", "credits", "totalGenerated", "preferredProvider", "createdAt", "updatedAt"]
+    },
+    "VideoCreation": {
+      "title": "VideoCreation",
+      "description": "An AI video generation job and completed video metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "jobId": { "type": "string", "description": "Remote backend proxy job identifier." },
+        "prompt": { "type": "string", "description": "Original or active prompt text." },
+        "enhancedPrompt": { "type": "string", "description": "Optional Magic-Enhanced prompt." },
+        "mode": { "type": "string", "enum": ["TEXT_TO_VIDEO", "IMAGE_TO_VIDEO"] },
+        "stylePreset": { "type": "string", "description": "Selected aesthetic preset." },
+        "aspectRatio": { "type": "string", "enum": ["9:16", "16:9", "1:1"] },
+        "durationSeconds": { "type": "integer", "description": "Clip duration in seconds (5 to 300 seconds, up to 5 minutes)." },
+        "nativeAudio": { "type": "boolean", "description": "Whether native audio was requested." },
+        "provider": { "type": "string", "enum": ["GEMINI_OMNI", "RUNWAY", "FAL_AI"] },
+        "creditCost": { "type": "integer", "description": "Credits deducted for this render." },
+        "status": { "type": "string", "enum": ["QUEUED", "RENDERING", "COMPLETED", "FAILED"] },
+        "progressPercent": { "type": "integer", "description": "Render progress 0..100." },
+        "videoUrl": { "type": "string", "description": "Optional downloadable MP4 URL." },
+        "thumbnailUrl": { "type": "string", "description": "Optional preview thumbnail URL." },
+        "referenceImageLabel": { "type": "string", "description": "Optional label of reference image used." },
+        "errorMessage": { "type": "string", "description": "Optional error details if failed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId",
+        "jobId",
+        "prompt",
+        "mode",
+        "stylePreset",
+        "aspectRatio",
+        "durationSeconds",
+        "nativeAudio",
+        "provider",
+        "creditCost",
+        "status",
+        "progressPercent",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, credit balance, and provider preferences."
+    },
+    "/users/{userId}/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/VideoCreation" },
+      "description": "Per-user AI video generation jobs and completed creations."
+    }
+  }
+}
